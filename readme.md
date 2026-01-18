@@ -1,1 +1,0 @@
-# Pokemon Index CLI App
