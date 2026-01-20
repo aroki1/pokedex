@@ -1,14 +1,24 @@
 package state
 
+import (
+	"net/http"
+	"time"
+
+	"github.com/aroki1/pokedex/internal/cache"
+)
+
 type State struct {
 	// map
-	Next     string
-	Previous string
+	LocationAreas string
+	MapOffset     uint
+	Cache         *cache.Cache
+	Client        http.Client
 }
 
 func InitState() State {
 	return State{
-		Next:     "https://pokeapi.co/api/v2/location-area",
-		Previous: "https://pokeapi.co/api/v2/location-area",
+		LocationAreas: "https://pokeapi.co/api/v2/location-area/?limit=20",
+		MapOffset:     0,
+		Cache:         cache.NewCache(time.Hour*24, time.Minute*5),
 	}
 }
