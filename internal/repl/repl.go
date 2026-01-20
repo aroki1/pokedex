@@ -1,10 +1,13 @@
-package main
+package repl
 
 import (
 	"bufio"
 	"fmt"
 	"os"
 	"strings"
+
+	cmd "github.com/aroki1/pokedex/internal/commands"
+	"github.com/aroki1/pokedex/internal/state"
 )
 
 func cleanInput(text string) []string {
@@ -12,9 +15,10 @@ func cleanInput(text string) []string {
 	return strings.Split(cleanText, " ")
 }
 
-func Run(registryCommands map[string]cliCommand) {
+func Run(cmds map[string]cmd.Command, state *state.State) {
+	sc := bufio.NewScanner(os.Stdin)
+
 	for {
-		sc := bufio.NewScanner(os.Stdin)
 
 		fmt.Print("Pokedex > ")
 
@@ -28,14 +32,15 @@ func Run(registryCommands map[string]cliCommand) {
 			return
 		}
 
-		command := cleanInput(userInput)[0]
-		cliCommand, ok := registryCommands[command]
+		commandName := cleanInput(userInput)[0]
+		command, ok := cmds[commandName]
 		if !ok {
 			fmt.Println("Unknown command. Try to enter 'help'")
 			continue
 		}
 
-		err := cliCommand.callback()
+		err := command.Work()
+
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "error calling command callback: ", err)
 		}
