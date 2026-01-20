@@ -1,14 +1,18 @@
 package state
 
+import "net/http"
+
 type State struct {
 	// map
-	Next     string
-	Previous string
+	LocationAreas string
+	MapOffset     uint
+	Client        http.Client
 }
 
-func InitState() State {
+func InitState(client http.Client) State {
 	return State{
-		Next:     "https://pokeapi.co/api/v2/location-area",
-		Previous: "https://pokeapi.co/api/v2/location-area",
+		LocationAreas: "https://pokeapi.co/api/v2/location-area/?limit=20",
+		MapOffset:     0,
+		Client:        client,
 	}
 }
