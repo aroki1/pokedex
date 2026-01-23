@@ -32,17 +32,20 @@ func Run(cmds map[string]cmd.Command, state *state.State) {
 			return
 		}
 
-		commandName := cleanInput(userInput)[0]
+		parsedInput := cleanInput(userInput)
+		commandName := parsedInput[0]
 		command, ok := cmds[commandName]
 		if !ok {
 			fmt.Println("Unknown command. Try to enter 'help'")
 			continue
 		}
 
-		err := command.Work()
+		args := parsedInput[1:]
+
+		err := command.Work(args)
 
 		if err != nil {
-			fmt.Fprintln(os.Stderr, "error calling command callback: ", err)
+			fmt.Fprintln(os.Stdout, "error calling command callback: ", err)
 		}
 	}
 }

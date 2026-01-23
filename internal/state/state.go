@@ -17,7 +17,7 @@ type State struct {
 
 func InitState() State {
 	return State{
-		LocationAreas: "https://pokeapi.co/api/v2/location-area/?limit=20",
+		LocationAreas: "https://pokeapi.co/api/v2/location-area/",
 		MapOffset:     0,
 		Cache:         cache.NewCache(time.Hour*24, time.Minute*5),
 	}
